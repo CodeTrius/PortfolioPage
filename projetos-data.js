@@ -93,7 +93,7 @@ const PROJECTS = [
     description: "Análise de vibração no navegador com aquisição serial de dados de sensores e processamento de sinais.",
     tags: ["HTML/JS", "Web Serial", "DSP"],
     repoUrl: "https://github.com/CodeTrius/engenharia-analise-de-vibracao",
-    demoUrl: null,
+    demoUrl: "https://codetrius.github.io/engenharia-analise-de-vibracao/",
     featured: true
   },
   {
@@ -170,7 +170,7 @@ const PROJECTS = [
     description: "Modelagem paramétrica em OpenSCAD com visualizador web offline e exportação STL.",
     tags: ["OpenSCAD", "3D", "CAD"],
     repoUrl: "https://github.com/CodeTrius/engenharia-controle-diy-3d",
-    demoUrl: null,
+    demoUrl: "https://codetrius.github.io/engenharia-controle-diy-3d/",
     featured: false
   },
   {
@@ -411,7 +411,7 @@ const PROJECTS = [
     description: "Jogo web de reação em cadeia construído em HTML, CSS e JavaScript.",
     tags: ["JavaScript", "HTML5", "GameDev"],
     repoUrl: "https://github.com/CodeTrius/programacao-foguetorio",
-    demoUrl: null,
+    demoUrl: "https://codetrius.github.io/programacao-foguetorio/",
     featured: false
   },
   {
