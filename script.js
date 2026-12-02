@@ -59,13 +59,18 @@
     return parent ? belongsTo(parent, ancestor) : false;
   }
 
-  function renderProjectCard(project) {
+  function inArea(project, area) {
+    return belongsTo(project.area, area) || Object.hasOwn(project.studyLinks || {}, area);
+  }
+
+  function renderProjectCard(project, selectedArea) {
+    const demoUrl = project.studyLinks?.[selectedArea] || project.demoUrl;
     const tagsHtml = project.tags
       .map((t) => `<span class="tag">${escapeHtml(t)}</span>`)
       .join("");
 
-    const demoBtn = project.demoUrl
-      ? `<a class="btn btn-primary" href="${escapeHtml(project.demoUrl)}" target="_blank" rel="noopener">Abrir demo ↗</a>`
+    const demoBtn = demoUrl
+      ? `<a class="btn btn-primary" href="${escapeHtml(demoUrl)}" target="_blank" rel="noopener">Abrir demo ↗</a>`
       : "";
 
     const extraBtn = project.extraUrl
@@ -107,7 +112,7 @@
 
     if (areaGrid) {
       areaGrid.innerHTML = AREAS.filter(area => !area.parent).map((area) => {
-        const count = PROJECTS.filter((p) => belongsTo(p.area, area.id)).length;
+        const count = PROJECTS.filter((p) => inArea(p, area.id)).length;
         return `
           <a class="card area-card" href="projeto.html?area=${encodeURIComponent(area.id)}">
             <div class="card-meta">
@@ -123,7 +128,7 @@
 
     if (featuredGrid) {
       const featured = PROJECTS.filter((p) => p.featured);
-      featuredGrid.innerHTML = featured.map(renderProjectCard).join("");
+      featuredGrid.innerHTML = featured.map(project => renderProjectCard(project)).join("");
     }
   }
 
@@ -160,7 +165,7 @@
     function renderPills() {
       const allBtn = `<button type="button" class="pill-btn ${activeArea === "all" ? "active" : ""}" data-area="all">Todos (${PROJECTS.length})</button>`;
       const areaBtns = AREAS.filter(area => !area.parent).map((area) => {
-        const cnt = PROJECTS.filter((p) => belongsTo(p.area, area.id)).length;
+        const cnt = PROJECTS.filter((p) => inArea(p, area.id)).length;
         const cls = belongsTo(activeArea, area.id) ? "active" : "";
         return `<button type="button" class="pill-btn ${cls}" data-area="${escapeHtml(area.id)}">${escapeHtml(area.label)} (${cnt})</button>`;
       }).join("");
@@ -172,7 +177,7 @@
           const button = document.createElement("button");
           button.type = "button";
           button.className = "pill-btn" + (belongsTo(activeArea, area.id) ? " active" : "");
-          const count = PROJECTS.filter(p => belongsTo(p.area, area.id)).length;
+          const count = PROJECTS.filter(p => inArea(p, area.id)).length;
           button.textContent = area.label + " (" + count + ")";
           button.onclick = () => chooseArea(area.id);
           tracks.append(button);
@@ -183,7 +188,7 @@
     function renderProjects() {
       const q = searchQuery.trim().toLowerCase();
       const filtered = PROJECTS.filter((p) => {
-        if (activeArea !== "all" && !belongsTo(p.area, activeArea)) return false;
+        if (activeArea !== "all" && !inArea(p, activeArea)) return false;
         if (demoOnly && !p.demoUrl) return false;
         if (q) {
           const hay = [
@@ -191,7 +196,7 @@
             p.title,
             p.track,
             p.description,
-            ...AREAS.filter(area => belongsTo(p.area, area.id)).map(area => area.label),
+            ...AREAS.filter(area => inArea(p, area.id)).map(area => area.label),
             ...p.tags
           ].join(" ").toLowerCase();
           if (!hay.includes(q)) return false;
@@ -213,7 +218,7 @@
         return;
       }
 
-      grid.innerHTML = filtered.map(renderProjectCard).join("");
+      grid.innerHTML = filtered.map(project => renderProjectCard(project, activeArea)).join("");
     }
 
     function chooseArea(id) {

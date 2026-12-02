@@ -13,10 +13,15 @@ const AREAS = [
   },
   {
     id: "dados",
-    label: "Análise de dados e visão",
+    label: "Análise de dados",
     summary: "Painéis analíticos, sinais biomecânicos, visão computacional e estudos de logística.",
     topic: "area-dados"
   },
+  { id: "consumo-energia", parent: "dados", label: "Consumo de energia" },
+  { id: "vendas", parent: "dados", label: "Vendas" },
+  { id: "ecommerce", parent: "dados", label: "E-commerce" },
+  { id: "sinais", parent: "dados", label: "Sinais e sensores" },
+  { id: "visao", parent: "dados", label: "Visão computacional" },
   {
     id: "logistica",
     parent: "dados",
@@ -217,6 +222,11 @@ const PROJECTS = [
   // DADOS E VISÃO (4)
   {
     name: "dados-estudos",
+    studyLinks: {
+      "consumo-energia": "https://codetrius.github.io/dados-estudos/#energia",
+      vendas: "https://codetrius.github.io/dados-estudos/#vendas",
+      ecommerce: "https://codetrius.github.io/dados-estudos/#ecommerce"
+    },
     title: "Estudos de Energia, Vendas e E-commerce",
     area: "dados",
     track: "Análise de dados e BI",
@@ -231,7 +241,7 @@ const PROJECTS = [
   {
     name: "ProjectDSP",
     title: "Processamento de Imagens da Webcam",
-    area: "dados",
+    area: "visao",
     track: "Visão computacional",
     description: "Laboratório interativo no navegador com filtros de imagem e detecção de bordas em tempo real.",
     tags: ["HTML/JS", "Canvas", "Visão Computacional"],
@@ -242,7 +252,7 @@ const PROJECTS = [
   {
     name: "dados-visao-moedas-parafusos",
     title: "Detecção de Moedas e Parafusos (ONNX)",
-    area: "dados",
+    area: "visao",
     track: "Visão computacional",
     description: "Treinamento de modelo ONNX e aplicativo Android em .NET MAUI para detecção pela câmera.",
     tags: ["C#", ".NET MAUI", "ONNX"],
@@ -253,7 +263,7 @@ const PROJECTS = [
   {
     name: "dados-sinais-biomecanicos",
     title: "Coleta e Análise de Sinais Biomecânicos",
-    area: "dados",
+    area: "sinais",
     track: "Sinais e telemetria",
     description: "Aquisição via MQTT em tempo real, gravação de sessões em CSV e análise gráfica em Python.",
     tags: ["Python", "MQTT", "Pandas"],
