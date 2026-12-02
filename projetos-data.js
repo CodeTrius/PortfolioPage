@@ -92,7 +92,7 @@ const PROJECTS = [
     description: "Scripts MATLAB para comparar irradiação em plano fixo e rastreador com estações do INMET.",
     tags: ["MATLAB", "INMET", "Simulação"],
     repoUrl: "https://github.com/CodeTrius/pesquisa-simulacao-fotovoltaica",
-    demoUrl: null,
+    demoUrl: "https://codetrius.github.io/pesquisa-simulacao-fotovoltaica/",
     featured: false
   },
 
@@ -193,7 +193,7 @@ const PROJECTS = [
     description: "Projeto paramétrico para corte a laser com scripts Python, SVGs e esquemático da placa de potência.",
     tags: ["Python", "Laser Cutting", "Hardware"],
     repoUrl: "https://github.com/CodeTrius/engenharia-camara-envelhecimento-led",
-    demoUrl: null,
+    demoUrl: "https://codetrius.github.io/engenharia-camara-envelhecimento-led/",
     featured: false
   },
   {
@@ -257,7 +257,7 @@ const PROJECTS = [
     description: "Treinamento de modelo ONNX e aplicativo Android em .NET MAUI para detecção pela câmera.",
     tags: ["C#", ".NET MAUI", "ONNX"],
     repoUrl: "https://github.com/CodeTrius/dados-visao-moedas-parafusos",
-    demoUrl: null,
+    demoUrl: "https://codetrius.github.io/dados-visao-moedas-parafusos/",
     featured: false
   },
   {
@@ -268,7 +268,7 @@ const PROJECTS = [
     description: "Aquisição via MQTT em tempo real, gravação de sessões em CSV e análise gráfica em Python.",
     tags: ["Python", "MQTT", "Pandas"],
     repoUrl: "https://github.com/CodeTrius/dados-sinais-biomecanicos",
-    demoUrl: null,
+    demoUrl: "https://codetrius.github.io/dados-sinais-biomecanicos/",
     featured: false
   },
 
