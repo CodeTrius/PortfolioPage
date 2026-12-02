@@ -50,7 +50,7 @@ const AREAS = [
 ];
 
 const PROJECTS = [
-  // ENERGIA (4)
+  // ENERGIA (5)
   {
     name: "energia-geracao-solar-eolica",
     title: "Geração Solar e Eólica no Nordeste",
@@ -95,8 +95,19 @@ const PROJECTS = [
     demoUrl: "https://codetrius.github.io/pesquisa-simulacao-fotovoltaica/",
     featured: false
   },
+  {
+    name: "energia-payback-solar-14300",
+    title: "Payback Solar & Lei 14.300 (Fio B)",
+    area: "energia",
+    track: "Viabilidade fotovoltaica",
+    description: "Calculadora de fluxo de caixa em 25 anos comparando GD II (escalonamento Fio B) e GD I com VPL, TIR e LCOE.",
+    tags: ["Lei 14.300", "Fotovoltaica", "VPL/TIR"],
+    repoUrl: "https://github.com/CodeTrius/energia-payback-solar-14300",
+    demoUrl: "https://codetrius.github.io/energia-payback-solar-14300/",
+    featured: false
+  },
 
-  // ENGENHARIA E AUTOMAÇÃO (10)
+  // ENGENHARIA E AUTOMAÇÃO (12)
   {
     name: "engenharia-analise-de-vibracao",
     title: "Análise de Vibração Industrial",
@@ -201,10 +212,32 @@ const PROJECTS = [
     title: "Supervisório SCADA — Bomba d'Água",
     area: "engenharia",
     track: "Automação industrial",
-    description: "Estudo documentado com capturas de tela de supervisão industrial para comando de uma bomba de água.",
-    tags: ["SCADA", "Automação Industrial"],
+    description: "IHM/SCADA interativo no navegador com sinótico animado, histerese automática, intertravamentos e alarmes.",
+    tags: ["SCADA", "IHM", "Automação Industrial"],
     repoUrl: "https://github.com/CodeTrius/automacao-scada",
-    demoUrl: null,
+    demoUrl: "https://codetrius.github.io/automacao-scada/",
+    featured: true
+  },
+  {
+    name: "engenharia-simulador-pid",
+    title: "Simulador de Controle PID",
+    area: "engenharia",
+    track: "Controle e automação",
+    description: "Bancada interativa para plantas FOPDT/2ª ordem/integradora com anti-windup, perturbação e sintonia IMC/ZN.",
+    tags: ["Controle PID", "Sintonia", "Simulação"],
+    repoUrl: "https://github.com/CodeTrius/engenharia-simulador-pid",
+    demoUrl: "https://codetrius.github.io/engenharia-simulador-pid/",
+    featured: false
+  },
+  {
+    name: "engenharia-diagnostico-rolamentos",
+    title: "Diagnóstico de Rolamentos (BPFO / Envelope)",
+    area: "engenharia",
+    track: "Sensores e vibração",
+    description: "Cálculo de BPFO/BPFI/BSF/FTF, filtro passa-banda, Transformada de Hilbert e detecção automática no envelope.",
+    tags: ["Vibração", "FFT", "Hilbert", "Manutenção Preditiva"],
+    repoUrl: "https://github.com/CodeTrius/engenharia-diagnostico-rolamentos",
+    demoUrl: "https://codetrius.github.io/engenharia-diagnostico-rolamentos/",
     featured: false
   },
 
