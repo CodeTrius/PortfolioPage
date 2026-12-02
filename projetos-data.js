@@ -13,14 +13,21 @@ const AREAS = [
   },
   {
     id: "dados",
-    label: "Dados e Visão",
-    summary: "Painéis analíticos, sinais biomecânicos e visão computacional com ONNX e webcam.",
+    label: "Análise de dados e visão",
+    summary: "Painéis analíticos, sinais biomecânicos, visão computacional e estudos de logística.",
     topic: "area-dados"
   },
   {
     id: "logistica",
+    parent: "dados",
     label: "Logística",
     summary: "Desempenho de entregas, frete, cancelamentos, reposição de estoque e roteirização.",
+    topic: "area-logistica"
+  },
+  {
+    id: "simulacoes-logisticas",
+    parent: "logistica",
+    label: "Simulações",
     topic: "area-logistica"
   },
   {
@@ -281,7 +288,7 @@ const PROJECTS = [
   {
     name: "logistica-reposicao-estoque",
     title: "Políticas de Reposição de Estoque",
-    area: "logistica",
+    area: "simulacoes-logisticas",
     track: "Simulação logística",
     description: "Comparação entre revisão semanal e reposição por ponto de pedido com base em vendas da Olist.",
     tags: ["Python", "Estoque", "Simulação"],
@@ -292,7 +299,7 @@ const PROJECTS = [
   {
     name: "logistica-rotas-de-coleta",
     title: "Rotas de Coleta em Ecopontos (SP)",
-    area: "logistica",
+    area: "simulacoes-logisticas",
     track: "Simulação logística",
     description: "Simulação de roteirização em dez ecopontos de São Paulo considerando distâncias viárias e capacidade.",
     tags: ["Python", "Roteirização", "Simulação"],

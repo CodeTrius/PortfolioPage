@@ -53,6 +53,12 @@
     return found ? found.label : areaId;
   }
 
+  function belongsTo(id, ancestor) {
+    if (id === ancestor) return true;
+    const parent = AREAS.find(area => area.id === id)?.parent;
+    return parent ? belongsTo(parent, ancestor) : false;
+  }
+
   function renderProjectCard(project) {
     const tagsHtml = project.tags
       .map((t) => `<span class="tag">${escapeHtml(t)}</span>`)
@@ -94,14 +100,14 @@
       const demos = PROJECTS.filter((p) => Boolean(p.demoUrl)).length;
       statsEl.innerHTML = `
         <span class="stat-pill">${PROJECTS.length} projetos públicos</span>
-        <span class="stat-pill">${AREAS.length} áreas técnicas</span>
+        <span class="stat-pill">${AREAS.filter(area => !area.parent).length} áreas técnicas</span>
         <span class="stat-pill">${demos} demos no ar</span>
       `;
     }
 
     if (areaGrid) {
-      areaGrid.innerHTML = AREAS.map((area) => {
-        const count = PROJECTS.filter((p) => p.area === area.id).length;
+      areaGrid.innerHTML = AREAS.filter(area => !area.parent).map((area) => {
+        const count = PROJECTS.filter((p) => belongsTo(p.area, area.id)).length;
         return `
           <a class="card area-card" href="projeto.html?area=${encodeURIComponent(area.id)}">
             <div class="card-meta">
@@ -153,18 +159,31 @@
 
     function renderPills() {
       const allBtn = `<button type="button" class="pill-btn ${activeArea === "all" ? "active" : ""}" data-area="all">Todos (${PROJECTS.length})</button>`;
-      const areaBtns = AREAS.map((area) => {
-        const cnt = PROJECTS.filter((p) => p.area === area.id).length;
-        const cls = activeArea === area.id ? "active" : "";
+      const areaBtns = AREAS.filter(area => !area.parent).map((area) => {
+        const cnt = PROJECTS.filter((p) => belongsTo(p.area, area.id)).length;
+        const cls = belongsTo(activeArea, area.id) ? "active" : "";
         return `<button type="button" class="pill-btn ${cls}" data-area="${escapeHtml(area.id)}">${escapeHtml(area.label)} (${cnt})</button>`;
       }).join("");
       pillsWrap.innerHTML = allBtn + areaBtns;
+      const tracks = document.getElementById("trilhas");
+      tracks.replaceChildren();
+      if (belongsTo(activeArea, "dados")) {
+        for (const area of AREAS.filter(a => a.parent && belongsTo(activeArea, a.parent))) {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "pill-btn" + (belongsTo(activeArea, area.id) ? " active" : "");
+          const count = PROJECTS.filter(p => belongsTo(p.area, area.id)).length;
+          button.textContent = area.label + " (" + count + ")";
+          button.onclick = () => chooseArea(area.id);
+          tracks.append(button);
+        }
+      }
     }
 
     function renderProjects() {
       const q = searchQuery.trim().toLowerCase();
       const filtered = PROJECTS.filter((p) => {
-        if (activeArea !== "all" && p.area !== activeArea) return false;
+        if (activeArea !== "all" && !belongsTo(p.area, activeArea)) return false;
         if (demoOnly && !p.demoUrl) return false;
         if (q) {
           const hay = [
@@ -172,7 +191,7 @@
             p.title,
             p.track,
             p.description,
-            areaLabelById(p.area),
+            ...AREAS.filter(area => belongsTo(p.area, area.id)).map(area => area.label),
             ...p.tags
           ].join(" ").toLowerCase();
           if (!hay.includes(q)) return false;
@@ -197,13 +216,17 @@
       grid.innerHTML = filtered.map(renderProjectCard).join("");
     }
 
-    pillsWrap.addEventListener("click", (ev) => {
-      const btn = ev.target.closest("button[data-area]");
-      if (!btn) return;
-      activeArea = btn.getAttribute("data-area") || "all";
+    function chooseArea(id) {
+      activeArea = id;
       renderPills();
       renderProjects();
       syncUrl();
+    }
+
+    pillsWrap.addEventListener("click", (ev) => {
+      const btn = ev.target.closest("button[data-area]");
+      if (!btn) return;
+      chooseArea(btn.getAttribute("data-area") || "all");
     });
 
     if (searchInput) {
