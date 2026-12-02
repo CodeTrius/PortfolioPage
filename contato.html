@@ -1,16 +1,53 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Contato · CodeTrius</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main class="container">
-    <h1>Contato</h1>
-    <p class="links"><a href="https://github.com/CodeTrius/">Perfil CodeTrius no GitHub</a></p>
-    <nav class="links"><a href="index.html">Início</a></nav>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">CodeTrius</a>
+      <nav class="nav-links">
+        <a href="index.html">Início</a>
+        <a href="projeto.html">Projetos</a>
+        <a href="sobre.html">Sobre</a>
+        <a class="active" href="contato.html">Contato</a>
+        <a href="https://github.com/CodeTrius" target="_blank" rel="noopener">GitHub ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="section">
+      <h1>Contato</h1>
+      <p class="lead">
+        Todos os repositórios públicos, documentações técnicas e demonstrações estão centralizados no perfil CodeTrius.
+      </p>
+
+      <div class="grid">
+        <article class="card">
+          <div class="card-meta"><span>GitHub</span><span class="card-track">Perfil oficial</span></div>
+          <h3 class="card-title">github.com/CodeTrius</h3>
+          <p class="card-desc">Repositórios organizados por área, códigos-fonte, guias técnicos e releases.</p>
+          <div class="card-actions">
+            <a class="btn btn-primary" href="https://github.com/CodeTrius" target="_blank" rel="noopener">Abrir perfil no GitHub ↗</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-meta"><span>Índice</span><span class="card-track">Catálogo</span></div>
+          <h3 class="card-title">Explorar projetos</h3>
+          <p class="card-desc">Navegue pelos 37 projetos públicos filtrando por área ou por demonstrações ao vivo.</p>
+          <div class="card-actions">
+            <a class="btn btn-primary" href="projeto.html">Abrir catálogo interativo</a>
+            <a class="btn" href="https://github.com/CodeTrius/CodeTrius/blob/main/PROJETOS.md" target="_blank" rel="noopener">PROJETOS.md ↗</a>
+          </div>
+        </article>
+      </div>
+    </section>
   </main>
 </body>
 </html>

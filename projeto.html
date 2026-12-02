@@ -1,26 +1,54 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Projetos · CodeTrius</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projetos por Área · CodeTrius</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main class="container">
-    <h1>Projetos</h1>
-    <div class="links">
-      <p><a href="https://codetrius.github.io/ProjectDSP/">Processamento de imagens da webcam</a></p>
-      <p><a href="https://github.com/CodeTrius/dados-estudos/tree/main/Python/VendasStreamlit">Dashboard de vendas em Streamlit</a></p>
-      <p><a href="https://codetrius.github.io/energia-geracao-solar-eolica/">Geração solar e eólica no Nordeste</a></p>
-      <p><a href="https://codetrius.github.io/logistica-desempenho-entregas/">Prazos de entrega (Olist)</a></p>
-      <p><a href="https://codetrius.github.io/engenharia-monitoramento-de-vibracao/">Monitoramento de vibração em rolamentos</a></p>
-      <p><a href="https://github.com/CodeTrius/engenharia-pvbr-studio">PVBR Studio (projetos fotovoltaicos)</a></p>
-      <p><a href="https://github.com/CodeTrius/engenharia-simulador-submarino">Simulador de Submarino (SubSim)</a></p>
-      <p><a href="https://github.com/CodeTrius/automacao-n8n">Fluxos de automação com n8n</a></p>
-      <p><a href="https://github.com/CodeTrius/">Todos os projetos no GitHub</a></p>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">CodeTrius</a>
+      <nav class="nav-links">
+        <a href="index.html">Início</a>
+        <a class="active" href="projeto.html">Projetos</a>
+        <a href="sobre.html">Sobre</a>
+        <a href="contato.html">Contato</a>
+        <a href="https://github.com/CodeTrius" target="_blank" rel="noopener">GitHub ↗</a>
+      </nav>
     </div>
-    <nav class="links"><a href="index.html">Início</a></nav>
+  </header>
+
+  <main class="page">
+    <section class="section">
+      <h1>Projetos por área</h1>
+      <p class="lead">
+        Todos os 37 projetos públicos organizados em 6 áreas. Filtre por tema, busque por tecnologia ou filtre apenas os que têm demonstração ao vivo no navegador.
+      </p>
+
+      <div class="controls">
+        <div id="area-pills" class="filter-pills"></div>
+        <div class="search-row">
+          <input id="search-input" class="search-input" type="search" placeholder="Buscar por nome, tecnologia ou descrição (ex: python, fpga, streamlit, unity)...">
+          <label class="toggle-label">
+            <input id="demo-only" type="checkbox">
+            Apenas com demo ao vivo
+          </label>
+        </div>
+      </div>
+
+      <div id="result-count" class="result-count"></div>
+      <div id="projects-grid" class="grid"></div>
+    </section>
+
+    <footer class="footer">
+      <span>CodeTrius · Kirlian Kitzinger D'Avila</span>
+      <span><a href="index.html">Voltar ao início</a> · <a href="https://github.com/CodeTrius/CodeTrius/blob/main/PROJETOS.md" target="_blank" rel="noopener">PROJETOS.md no GitHub ↗</a></span>
+    </footer>
   </main>
+
+  <script src="projetos-data.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>

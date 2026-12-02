@@ -1,16 +1,62 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Sobre · CodeTrius</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main class="container">
-    <h1>Sobre</h1>
-    <p>Este portfólio reúne projetos de Kirlian Kitzinger D'Avila em automação industrial, processamento de sinais e análise de dados.</p><p class="links"><a href="projeto.html">Explorar projetos</a></p>
-    <nav class="links"><a href="index.html">Início</a></nav>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">CodeTrius</a>
+      <nav class="nav-links">
+        <a href="index.html">Início</a>
+        <a href="projeto.html">Projetos</a>
+        <a class="active" href="sobre.html">Sobre</a>
+        <a href="contato.html">Contato</a>
+        <a href="https://github.com/CodeTrius" target="_blank" rel="noopener">GitHub ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="section">
+      <h1>Sobre</h1>
+      <p class="lead">
+        Este portfólio reúne o trabalho de Kirlian Kitzinger D'Avila em automação, instrumentação, energia, análise de dados e desenvolvimento de software.
+      </p>
+
+      <div class="grid">
+        <article class="card">
+          <div class="card-meta"><span>01</span><span class="card-track">Energia</span></div>
+          <h3 class="card-title">Energia e Fotovoltaica</h3>
+          <p class="card-desc">Estudos de geração solar e eólica com dados do ONS, modelagem em Python (pvlib) e MATLAB (INMET), além da plataforma PVBR Studio.</p>
+          <div class="card-actions"><a class="btn" href="projeto.html?area=energia">Ver projetos de Energia</a></div>
+        </article>
+
+        <article class="card">
+          <div class="card-meta"><span>02</span><span class="card-track">Engenharia</span></div>
+          <h3 class="card-title">Automação, Sensores e Hardware</h3>
+          <p class="card-desc">Aquisição serial e análise de vibração, FPGA em Verilog/Amaranth com ESP32, plugins CAD em C++, simulação elétrica e física 6DOF em C#.</p>
+          <div class="card-actions"><a class="btn" href="projeto.html?area=engenharia">Ver projetos de Engenharia</a></div>
+        </article>
+
+        <article class="card">
+          <div class="card-meta"><span>03</span><span class="card-track">Dados e Logística</span></div>
+          <h3 class="card-title">Dados, Visão e Logística</h3>
+          <p class="card-desc">Painéis em Streamlit e Power BI, séries logísticas da Olist, simulações de estoque e roteirização, sinais via MQTT e visão computacional.</p>
+          <div class="card-actions"><a class="btn" href="projeto.html?area=dados">Ver Dados</a><a class="btn" href="projeto.html?area=logistica">Ver Logística</a></div>
+        </article>
+
+        <article class="card">
+          <div class="card-meta"><span>04</span><span class="card-track">Software e Web</span></div>
+          <h3 class="card-title">Web, Infraestrutura e Aplicativos</h3>
+          <p class="card-desc">Sistemas em TypeScript, Django e Flask, laboratórios AWS e Raspberry Pi, aplicativos em Flutter, extensão Firefox e projetos em Godot.</p>
+          <div class="card-actions"><a class="btn" href="projeto.html?area=web-infra">Ver Web/Infra</a><a class="btn" href="projeto.html?area=software">Ver Apps/Jogos</a></div>
+        </article>
+      </div>
+    </section>
   </main>
 </body>
 </html>
