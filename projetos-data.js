@@ -96,7 +96,7 @@ const PROJECTS = [
     featured: false
   },
 
-  // ENGENHARIA E AUTOMAÇÃO (11)
+  // ENGENHARIA E AUTOMAÇÃO (10)
   {
     name: "engenharia-analise-de-vibracao",
     title: "Análise de Vibração Industrial",
@@ -183,17 +183,6 @@ const PROJECTS = [
     tags: ["OpenSCAD", "3D", "CAD"],
     repoUrl: "https://github.com/CodeTrius/engenharia-controle-diy-3d",
     demoUrl: "https://codetrius.github.io/engenharia-controle-diy-3d/",
-    featured: false
-  },
-  {
-    name: "engenharia-camara-envelhecimento-led",
-    title: "Câmara de Envelhecimento de LEDs",
-    area: "engenharia",
-    track: "Mecânica e fabricação",
-    description: "Projeto paramétrico para corte a laser com scripts Python, SVGs e esquemático da placa de potência.",
-    tags: ["Python", "Laser Cutting", "Hardware"],
-    repoUrl: "https://github.com/CodeTrius/engenharia-camara-envelhecimento-led",
-    demoUrl: "https://codetrius.github.io/engenharia-camara-envelhecimento-led/",
     featured: false
   },
   {
