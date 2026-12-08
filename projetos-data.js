@@ -137,7 +137,7 @@ const PROJECTS = [
     track: "Simulação física",
     description: "Simulador de engenharia naval em C# (.NET) e Unity com física 6DOF, oceanografia e ensaios de validação.",
     tags: ["C#", ".NET", "Unity", "6DOF"],
-    repoUrl: "https://github.com/CodeTrius/engenharia-simulador-submarino",
+    repoUrl: null,
     demoUrl: null,
     featured: true
   },

@@ -88,7 +88,7 @@
         <div class="tags">${tagsHtml}</div>
         <div class="card-actions">
           ${demoBtn}
-          <a class="btn" href="${escapeHtml(project.repoUrl)}" target="_blank" rel="noopener">Código</a>
+          ${project.repoUrl ? `<a class="btn" href="${escapeHtml(project.repoUrl)}" target="_blank" rel="noopener">Código</a>` : `<span class="tag">Repositório privado</span>`}
           ${extraBtn}
         </div>
       </article>
@@ -104,7 +104,7 @@
     if (statsEl) {
       const demos = PROJECTS.filter((p) => Boolean(p.demoUrl)).length;
       statsEl.innerHTML = `
-        <span class="stat-pill">${PROJECTS.length} projetos públicos</span>
+        <span class="stat-pill">${PROJECTS.filter(p => Boolean(p.repoUrl)).length} projetos públicos</span>
         <span class="stat-pill">${AREAS.filter(area => !area.parent).length} áreas técnicas</span>
         <span class="stat-pill">${demos} demos no ar</span>
       `;
